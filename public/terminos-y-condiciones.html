@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones | Labur.ar</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --p-blue: #0061ff;
+            --p-cyan: #60efff;
+            --dark: #020617;
+            --accent: #ff3e8d;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        /* Hero Header */
+        .hero-header {
+            background: linear-gradient(135deg, var(--p-blue) 0%, #0052d6 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Sticky Navigation */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 1000;
+            border-bottom: 2px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .sticky-nav .nav-link {
+            color: #64748b;
+            font-weight: 600;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .sticky-nav .nav-link:hover,
+        .sticky-nav .nav-link.active {
+            color: var(--p-blue);
+            border-bottom-color: var(--p-blue);
+        }
+
+        /* Content Container */
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Document Card */
+        .document-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .document-card h2 {
+            color: var(--p-blue);
+            font-weight: 800;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--p-blue);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .document-card h3 {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .document-card h4 {
+            color: #374151;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .document-card p {
+            margin-bottom: 15px;
+            color: #4b5563;
+        }
+
+        .document-card ul {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+
+        .document-card ul li {
+            margin-bottom: 8px;
+            color: #4b5563;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--p-blue);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .info-box strong {
+            color: var(--p-blue);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        /* Success Box */
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--p-cyan);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--p-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,97,255,0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,97,255,0.5);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .document-card {
+                padding: 25px;
+            }
+
+            .document-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .sticky-nav .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar, .sticky-nav, .scroll-top, footer {
+                display: none;
+            }
+
+            .document-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <div class="bg-primary p-2 rounded-3 me-2" style="box-shadow: 0 4px 12px rgba(0,97,255,0.3);">
+                    <i class="fas fa-bolt text-white"></i>
+                </div>
+                <span>labur<span class="text-primary">.ar</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <div class="hero-header" style="margin-top: 76px;">
+        <div class="container">
+            <h1><i class="fas fa-file-contract me-3"></i>Términos y Condiciones</h1>
+            <p class="subtitle">Información legal sobre el uso de Labur.AR</p>
+            <p class="small mt-3 mb-0">Última actualización: Enero 2026</p>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <div class="sticky-nav">
+        <div class="container">
+            <nav class="nav nav-pills justify-content-center flex-nowrap overflow-auto">
+                <a class="nav-link active" href="#terminos">Términos de Uso</a>
+                <a class="nav-link" href="#privacidad">Política de Privacidad</a>
+                <a class="nav-link" href="#contacto-legal">Contacto Legal</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-container">
+
+        <!-- Información del Titular -->
+        <div class="info-box">
+            <h5 class="mb-3"><i class="fas fa-building me-2"></i>Información del Titular</h5>
+            <p class="mb-2"><strong>Aplicación:</strong> Labur.AR</p>
+            <p class="mb-2"><strong>Dominio web:</strong> www.labur.com.ar</p>
+            <p class="mb-2"><strong>Titular:</strong> Claudio Santiago Toledo</p>
+            <p class="mb-2"><strong>CUIT:</strong> 20-35804060-9</p>
+            <p class="mb-0"><strong>Domicilio:</strong> José Camilo Crotto 8023, Martín Coronado, Provincia de Buenos Aires, Argentina</p>
+        </div>
+
+        <!-- TÉRMINOS Y CONDICIONES -->
+        <section id="terminos" class="document-card">
+            <h2><i class="fas fa-gavel"></i>Términos y Condiciones de Uso</h2>
+
+            <h3>1. Aceptación de los Términos</h3>
+            <p>
+                Al acceder y utilizar la aplicación <strong>Labur.AR</strong> (en adelante "la App"), usted (el "Usuario") acepta cumplir con estos Términos y Condiciones. Si no está de acuerdo con ellos, no debe utilizar la App ni sus servicios asociados.
+            </p>
+            <p>
+                La registración en el sitio web <strong>www.labur.com.ar</strong> implica la aceptación plena de estos Términos y Condiciones.
+            </p>
+
+            <h3>2. Descripción del Servicio</h3>
+            <p>
+                Labur.AR es una plataforma digital destinada a facilitar la gestión de actividades laborales, administrativas y comerciales para pequeños negocios, permitiendo:
+            </p>
+            <ul>
+                <li>Registro de ventas y operaciones comerciales</li>
+                <li>Emisión de facturas y comprobantes</li>
+                <li>Organización de proveedores, clientes y productos</li>
+                <li>Gestión de inventario y stock</li>
+                <li>Vinculación con organismos oficiales como AFIP</li>
+            </ul>
+
+            <h3>3. Uso Adecuado</h3>
+            <p>
+                El Usuario se compromete a utilizar la App de forma lícita, respetando la legislación argentina vigente, y a no realizar ninguna actividad que afecte la funcionalidad, disponibilidad o seguridad de la misma.
+            </p>
+            <div class="warning-box">
+                <strong><i class="fas fa-exclamation-triangle me-2"></i>Prohibiciones expresas:</strong>
+                <ul class="mb-0 mt-2">
+                    <li>Intentar acceder sin autorización a sistemas o datos</li>
+                    <li>Distribuir malware o código malicioso</li>
+                    <li>Realizar ingeniería inversa del software</li>
+                    <li>Utilizar la plataforma para actividades ilegales</li>
+                </ul>
+            </div>
+
+            <h3>4. Registro y Datos Personales</h3>
+            <p>
+                Para acceder a determinadas funciones, el Usuario podrá necesitar registrarse proporcionando información veraz, actual y completa. El tratamiento de los datos personales se realizará conforme a la <strong>Ley 25.326</strong> y a la Política de Privacidad disponible en la App.
+            </p>
+            <p>
+                Los datos personales suministrados por el Usuario <strong>no serán utilizados con fines distintos</strong> a los estrictamente necesarios para el funcionamiento de la App ni se destinarán a usos comerciales por fuera del ámbito de Labur.AR.
+            </p>
+
+            <h3>5. Propiedad Intelectual</h3>
+            <p>
+                Todos los contenidos de la App, incluyendo textos, gráficos, logos, y software, son propiedad de <strong>Claudio Santiago Toledo</strong> o de sus licenciantes. Queda prohibida su reproducción, distribución o modificación sin autorización expresa.
+            </p>
+
+            <h3>6. Limitación de Responsabilidad</h3>
+            <p>
+                La App se brinda <strong>"tal cual está"</strong>, sin garantías de funcionamiento ininterrumpido o libre de errores. Claudio Santiago Toledo no se responsabiliza por:
+            </p>
+            <ul>
+                <li>Daños derivados del uso o imposibilidad de uso de la App</li>
+                <li>Fallas en la integración con servicios de terceros como AFIP</li>
+                <li>Pérdida de datos por causas ajenas al control del titular</li>
+                <li>Interrupciones del servicio por mantenimiento o actualizaciones</li>
+            </ul>
+
+            <h3>7. Modificaciones</h3>
+            <p>
+                Labur.AR se reserva el derecho de modificar estos Términos y Condiciones en cualquier momento. Los cambios entrarán en vigencia desde su publicación en la App o el sitio web.
+            </p>
+            <div class="info-box">
+                <strong><i class="fas fa-info-circle me-2"></i>Notificación de cambios:</strong> 
+                Se notificará a los usuarios registrados mediante correo electrónico cuando se realicen modificaciones sustanciales.
+            </div>
+
+            <h3>8. Jurisdicción</h3>
+            <p>
+                Ante cualquier conflicto, las partes se someten a la jurisdicción de los <strong>tribunales ordinarios de la Provincia de Buenos Aires</strong>, renunciando a cualquier otro fuero que pudiera corresponderles.
+            </p>
+        </section>
+
+        <!-- POLÍTICA DE PRIVACIDAD -->
+        <section id="privacidad" class="document-card">
+            <h2><i class="fas fa-shield-alt"></i>Política de Privacidad</h2>
+
+            <h3>1. Introducción</h3>
+            <p>
+                La presente Política de Privacidad tiene por objeto informar a los usuarios de la aplicación Labur.AR sobre la recopilación, uso, almacenamiento, protección y divulgación de los datos personales conforme a la <strong>Ley 25.326 de Protección de los Datos Personales de la República Argentina</strong> y las mejores prácticas en materia de privacidad digital.
+            </p>
+
+            <h3>2. Información que Recopilamos</h3>
+            
+            <h4>2.1. Datos Personales:</h4>
+            <ul>
+                <li>Nombre y apellido</li>
+                <li>CUIT/CUIL</li>
+                <li>Domicilio fiscal y real</li>
+                <li>Correo electrónico</li>
+                <li>Teléfono de contacto</li>
+                <li>Datos fiscales y comerciales relacionados a la actividad económica</li>
+                <li>Credenciales de acceso a servicios de terceros (por ejemplo, AFIP)</li>
+            </ul>
+
+            <h4>2.2. Datos Técnicos:</h4>
+            <ul>
+                <li>Dirección IP</li>
+                <li>Tipo de dispositivo y sistema operativo</li>
+                <li>Información del navegador o versión de la App</li>
+                <li>Actividades de navegación y uso de funcionalidades internas</li>
+            </ul>
+
+            <h3>3. Finalidad del Tratamiento</h3>
+            <p>Los datos personales serán utilizados con las siguientes finalidades:</p>
+            <ul>
+                <li>Brindar los servicios principales de la App</li>
+                <li>Validar identidad y CUIT</li>
+                <li>Integrar servicios de terceros como AFIP</li>
+                <li>Generar reportes internos o exportables</li>
+                <li>Proporcionar soporte técnico</li>
+                <li>Enviar notificaciones legales, técnicas o comerciales</li>
+            </ul>
+            
+            <div class="success-box">
+                <strong><i class="fas fa-check-circle me-2"></i>Compromiso de privacidad:</strong> 
+                Los datos personales <strong>no serán utilizados con fines ajenos</strong> al funcionamiento de la App, ni serán explotados comercialmente fuera de los servicios prestados por Labur.AR.
+            </div>
+
+            <h3>4. Base Legal del Tratamiento</h3>
+            <ul>
+                <li>Consentimiento del Usuario</li>
+                <li>Necesidad de ejecución de los servicios contratados</li>
+                <li>Cumplimiento de obligaciones legales</li>
+            </ul>
+
+            <h3>5. Cesión y Transferencia de Datos</h3>
+            <p>Los datos podrán ser compartidos con:</p>
+            <ul>
+                <li>Proveedores de servicios técnicos (hosting, infraestructura)</li>
+                <li>Organismos gubernamentales, como la AFIP</li>
+                <li>Terceros colaboradores bajo contrato de confidencialidad</li>
+            </ul>
+            
+            <div class="success-box">
+                <strong><i class="fas fa-ban me-2"></i>Garantía:</strong> 
+                <strong>No se venden ni alquilan datos personales a terceros</strong> bajo ninguna circunstancia.
+            </div>
+
+            <h3>6. Almacenamiento y Seguridad</h3>
+            <p>Implementamos las siguientes medidas de seguridad:</p>
+            <ul>
+                <li>Servidores seguros con cifrado SSL/TLS</li>
+                <li>Autenticación segura y acceso restringido basado en roles</li>
+                <li>Medidas técnicas y organizativas adecuadas</li>
+                <li>Respaldos automáticos y redundancia de datos</li>
+                <li>Monitoreo continuo de seguridad</li>
+            </ul>
+
+            <h3>7. Derechos del Usuario</h3>
+            <p>Conforme a la Ley 25.326, el Usuario tiene derecho a:</p>
+            <ul>
+                <li><strong>Acceder</strong> a sus datos personales almacenados</li>
+                <li><strong>Rectificar</strong> datos inexactos o incompletos</li>
+                <li><strong>Suprimir</strong> sus datos cuando corresponda</li>
+                <li><strong>Limitar</strong> u <strong>oponerse</strong> al tratamiento de sus datos</li>
+                <li><strong>Solicitar la portabilidad</strong> de los datos</li>
+            </ul>
+            
+            <div class="info-box">
+                <strong><i class="fas fa-envelope me-2"></i>Para ejercer sus derechos:</strong> 
+                Contacte a <strong>soporte@labur.com.ar</strong> con el asunto "Ejercicio de Derechos ARCO"
+            </div>
+
+            <h3>8. Cookies y Tecnologías de Seguimiento</h3>
+            <p>
+                Se utilizan cookies propias y de terceros para mejorar la experiencia del usuario, analizar el uso y personalizar contenidos. El Usuario puede configurar su dispositivo para bloquear cookies, aunque esto puede afectar la funcionalidad de la App.
+            </p>
+
+            <h3>9. Menores de Edad</h3>
+            <p>
+                La App <strong>no está dirigida a menores de 18 años</strong>. Si se detecta un registro de menor, se eliminarán los datos inmediatamente. Si tiene conocimiento de que un menor ha proporcionado datos personales, por favor contáctenos.
+            </p>
+
+            <h3>10. Modificaciones a la Política</h3>
+            <p>
+                Labur.AR podrá modificar esta política. Las actualizaciones se publicarán en la App y el sitio web. Se recomienda revisar periódicamente esta política.
+            </p>
+
+            <h3>11. Contacto</h3>
+            <div class="info-box">
+                <p class="mb-2"><strong><i class="fas fa-envelope me-2"></i>Correo electrónico:</strong> soporte@labur.com.ar</p>
+                <p class="mb-0"><strong><i class="fas fa-map-marker-alt me-2"></i>Domicilio postal:</strong> José Camilo Crotto 8023, Martín Coronado, Buenos Aires, Argentina</p>
+            </div>
+        </section>
+
+        <!-- CONTACTO LEGAL -->
+        <section id="contacto-legal" class="document-card">
+            <h2><i class="fas fa-phone-alt"></i>Contacto Legal</h2>
+            
+            <p>Para consultas relacionadas con estos términos, política de privacidad o ejercicio de derechos:</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="info-box">
+                        <h5><i class="fas fa-envelope me-2"></i>Email</h5>
+                        <p class="mb-0"><a href="mailto:soporte@labur.com.ar">soporte@labur.com.ar</a></p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="info-box">
+                        <h5><i class="fas fa-map-marker-alt me-2"></i>Dirección Postal</h5>
+                        <p class="mb-0">José Camilo Crotto 8023<br>Martín Coronado, Buenos Aires<br>Argentina</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box mt-4">
+                <h5><i class="fas fa-clock me-2"></i>Tiempo de Respuesta</h5>
+                <p class="mb-0">Nos comprometemos a responder todas las consultas en un plazo máximo de <strong>10 días hábiles</strong>.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-bolt me-2"></i>labur<span style="color: var(--p-cyan);">.ar</span>
+                    </h5>
+                    <p class="text-white-50">
+                        Plataforma de gestión comercial para pequeños negocios argentinos.
+                    </p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="mb-3">Enlaces</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/">Inicio</a></li>
+                        <li class="mb-2"><a href="/#demo">Demo</a></li>
+                        <li class="mb-2"><a href="/#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="mb-3">Legal</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#terminos">Términos de Uso</a></li>
+                        <li class="mb-2"><a href="#privacidad">Privacidad</a></li>
+                        <li class="mb-2"><a href="mailto:soporte@labur.com.ar">Soporte</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0 text-white-50">
+                    © 2026 Labur.AR - Todos los derechos reservados | CUIT: 20-35804060-9
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 100;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active Navigation Link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.sticky-nav .nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollTop = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Print Button
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

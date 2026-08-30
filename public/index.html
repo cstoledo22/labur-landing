@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labur.ar | Inteligencia Comercial Predictiva</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --p-blue: #0061ff;
+            --p-cyan: #60efff;
+            --dark: #020617;
+            --accent: #ff3e8d;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: var(--dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* === ANIMACIONES AMBIENTALES === */
+        .blob-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,97,255,0.12) 0%, rgba(96,239,255,0.04) 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--p-blue);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.15; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* === NAVBAR PREMIUM === */
+        .navbar {
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.75);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 24px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .navbar.scrolled { 
+            padding: 12px 0; 
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+            transition: transform 0.3s;
+        }
+
+        .navbar-brand:hover { transform: scale(1.02); }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            padding: 8px 16px !important;
+            border-radius: 12px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--p-blue);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after { width: 40%; }
+        .nav-link:hover { background: rgba(0,97,255,0.05); }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            padding: 200px 0 140px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(0,97,255,0.02) 0%, rgba(255,255,255,1) 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--p-blue) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: #64748b;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .badge-pill {
+            background: linear-gradient(135deg, rgba(0,97,255,0.1), rgba(96,239,255,0.1));
+            color: var(--p-blue);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0,97,255,0.2);
+            display: inline-block;
+            margin-bottom: 24px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* === CARDS PREMIUM === */
+        .premium-card {
+            background: white;
+            border-radius: 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 48px 40px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--p-blue), var(--p-cyan));
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .premium-card:hover::before { transform: scaleX(1); }
+
+        .premium-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 32px 64px rgba(0,97,255,0.12);
+            border-color: rgba(0,97,255,0.3);
+        }
+
+        .premium-card i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--p-blue), var(--p-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 28px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .premium-card:hover i {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .premium-card h4 {
+            font-weight: 700;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+        }
+
+        .premium-card p {
+            line-height: 1.7;
+            color: #64748b;
+        }
+
+        /* === BOTONES MAGNÉTICOS === */
+        .btn-magiq {
+            background: linear-gradient(135deg, var(--p-blue) 0%, #0052d6 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: none;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 8px 24px rgba(0,97,255,0.25);
+            letter-spacing: -0.01em;
+        }
+
+        .btn-magiq::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-magiq:hover::before { left: 100%; }
+        
+        .btn-magiq:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(0,97,255,0.35);
+            color: white;
+        }
+
+        .btn-magiq:active {
+            transform: translateY(-1px) scale(1.01);
+        }
+
+        .btn-outline-magiq {
+            background: transparent;
+            color: var(--p-blue);
+            padding: 18px 40px;
+            border-radius: 16px;
+            font-weight: 600;
+            border: 2px solid var(--p-blue);
+            transition: all 0.3s;
+        }
+
+        .btn-outline-magiq:hover {
+            background: var(--p-blue);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,97,255,0.25);
+        }
+
+        /* === DEMO MOCKUP === */
+        .demo-mockup {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-mockup::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: var(--p-blue);
+            filter: blur(120px);
+            opacity: 0.3;
+        }
+
+        .metric-badge {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 20px 28px;
+        }
+
+        .metric-badge h5 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--p-blue), var(--p-cyan));
+            border-radius: 10px;
+        }
+
+        /* === STATS === */
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--p-blue), var(--p-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        /* === FEATURE BLOCKS === */
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .feature-block {
+            transition: transform 0.3s;
+        }
+
+        .feature-block:hover {
+            transform: translateX(8px);
+        }
+
+        /* === GLASS FORM === */
+        .glass-form {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.06);
+        }
+
+        .form-control {
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            background: #fafafa;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 4px rgba(0,97,255,0.08);
+            border-color: var(--p-blue);
+            background: white;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        /* === IMAGE STYLES === */
+        .rounded-ultra {
+            border-radius: 40px;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+        }
+
+        /* === FOOTER === */
+        footer a {
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: var(--p-blue) !important;
+            transform: translateY(-2px);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 140px 0 80px;
+            }
+
+            .display-4 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .premium-card {
+                padding: 32px 24px;
+            }
+
+            .btn-magiq, .btn-outline-magiq {
+                padding: 14px 28px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* === UTILITIES === */
+        .tracking-tight {
+            letter-spacing: -0.02em;
+        }
+
+        .tracking-tighter {
+            letter-spacing: -0.04em;
+        }
+
+        .text-balance {
+            text-wrap: balance;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar">
+
+    <!-- Animated Background -->
+    <div class="blob-bg" style="top: 5%; left: -15%;"></div>
+    <div class="blob-bg" style="top: 55%; right: -15%; background: radial-gradient(circle, rgba(255,62,141,0.08) 0%, transparent 100%); animation-delay: -5s;"></div>
+    
+    <div class="particles">
+        <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 30%; animation-delay: 3s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; left: 50%; animation-delay: 6s;"></div>
+        <div class="particle" style="width: 5px; height: 5px; left: 70%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 4px; height: 4px; left: 90%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#inicio">
+                <div class="bg-primary p-2 rounded-3 me-2" style="box-shadow: 0 4px 12px rgba(0,97,255,0.3);">
+                    <i class="fas fa-bolt text-white"></i>
+                </div>
+                <span class="tracking-tighter">labur<span class="text-primary">.ar</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-2 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#demo">Demo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#solucion">Solución</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="funciones.html">Funciones</a></li>
+                    <li class="nav-item ms-3"><a href="#contacto" class="btn btn-magiq btn-sm px-4 py-2">Hablemos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="badge-pill">
+                        <i class="fas fa-sparkles me-2"></i>
+                        Basta de sistemas obsoletos de gestión
+                    </div>
+                    <h1 class="display-4 fw-800 mb-4 tracking-tight text-balance">
+                        Una <span class="gradient-text">nueva herramienta</span> para ganar tiempo y aumentar tu productividad.
+                    </h1>
+                    <p class="hero-subtitle mb-5 text-balance">
+                        Dejá de perder TIEMPO valioso para vos y para los tuyos. Optimizá tiempos de gestión y maximiza tu rentabilidad. Gestioná stock, conectá con proveedores y automatizá pedidos, todo con ayuda de IA.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="https://studio--stockpilot-b4ysi.us-central1.hosted.app" class="btn btn-magiq">
+                            <i class="fas fa-rocket me-2"></i>
+                            Entrar A LABUR.AR 
+                        </a>
+                    </div>
+                    <div class="mt-5 d-flex gap-4 text-muted small">
+                        <div><i class="fas fa-check-circle text-success me-2"></i>Totalmente GRATIS</div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&q=80&w=800" 
+                         class="img-fluid rounded-ultra" alt="Dashboard Labur.ar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Live -->
+    <section id="demo" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge-pill">
+                    <i class="fas fa-robot me-2"></i>
+                    Siempre a mano
+                </span>
+                <h2 class="display-5 fw-800 mt-3 tracking-tight">Tu asistente comercial en tu día a día</h2>
+                <p class="text-muted fs-5 mt-3">Ingresá a Labur.ar desde tu celular o desde tu computadora. Facil y sencillo.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="demo-mockup" data-aos="zoom-in">
+                        <div class="row g-4 position-relative" style="z-index: 2;">
+                            <div class="col-md-6">
+                                <div class="metric-badge">
+                                    <h5 class="text-white mb-2">
+                                        <i class="fas fa-chart-line me-2"></i>
+                                        Coca-Cola 2.25L
+                                    </h5>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-white-50 small">Mejor precio detectado</span>
+                                        <span class="text-success fw-bold fs-5">$1.200</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 92%"></div>
+                                    </div>
+                                    <p class="text-white-50 small mt-3 mb-0">
+                                        <i class="fas fa-lightbulb me-2"></i>
+                                        <strong>Recomendación:</strong> Comprar HOY en Mayorista El Paso
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="metric-badge">
+                                    <h5 class="text-white mb-2">
+                                        <i class="fas fa-piggy-bank me-2"></i>
+                                        Ahorro potencial
+                                    </h5>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-white-50 small">vs. precio promedio</span>
+                                        <span class="text-warning fw-bold fs-5">15,3%</span>
+                                    </div>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 85%"></div>
+                                    </div>
+                                    <p class="text-white-50 small mt-3 mb-0 fst-italic">
+                                        "Si comprás ahora, ganarás $180 por unidad. Mañana podría aumentar."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5 text-center">
+                <div class="col-6 col-md-3" data-aos="fade-up">
+                    <div class="stat-number">+17%</div>
+                    <p class="stat-label">Incremento promedio en productividad</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number">+50 mil</div>
+                    <p class="stat-label">Productos preexistentes</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">24/7</div>
+                    <p class="stat-label">Monitoreo automático de precios</p>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">99.2%</div>
+                    <p class="stat-label">Precisión en predicciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solucion" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&q=80&w=800" 
+                         class="img-fluid rounded-ultra" alt="Comercio moderno">
+                </div>
+                <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left">
+                    <span class="badge-pill">
+                        <i class="fas fa-heart me-2"></i>
+                        Hecho por y para el barrio
+                    </span>
+                    <h2 class="display-5 fw-800 my-4 tracking-tight">
+                        La inflación no descansa. <br>
+                        <span class="text-primary">Tu negocio tampoco.</span>
+                    </h2>
+                    <p class="text-muted fs-5 mb-5">
+                        LABUR.AR es una aplicación web y móvil pensada para TODOS LOS RUBROS. Permite gestionar tu inventario, comparar precios entre proveedores, y llevar el control del día a día, sin complicaciones.
+                    </p>
+                    
+                    <div class="d-flex gap-4 mb-4 feature-block">
+                        <div class="feature-icon bg-primary-subtle">
+                            <i class="fas fa-barcode text-primary"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Logra tus objetivos</h5>
+                            <p class="text-muted mb-0">Lográ más, con menos esfuerzo. Compará, pedí y gestioná desde una sola app.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-4 mb-4 feature-block">
+                        <div class="feature-icon bg-success-subtle">
+                            <i class="fas fa-chart-pie text-success"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Ganancia real, no imaginaria</h5>
+                            <p class="text-muted mb-0">Te mostramos cuánto ganaste de verdad, descontando costos reales, comisiones y hasta la nafta del viaje.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-4 feature-block">
+                        <div class="feature-icon bg-warning-subtle">
+                            <i class="fas fa-brain text-warning"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-2">Optimiza tu tiempo</h5>
+                            <p class="text-muted mb-0">Mediante IA, vas a poder realizar comparativas y reposiciones de stock programadas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge-pill">
+                    <i class="fas fa-rocket me-2"></i>
+                    Nuestros servicios
+                </span>
+                <h2 class="display-5 fw-800 mt-3 tracking-tight">Más que una app, un socio estratégico</h2>
+                <p class="text-muted fs-5 mt-3">Soluciones completas para la transformación digital de tu negocio</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="premium-card text-center">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4 class="fw-bold">Consultoría Personalizada</h4>
+                        <p class="text-muted">
+                            Analizamos tus procesos y diseñamos la mejor estrategia de compra para tus necesidades y perfiles de clientes. Optimización basada en DATOS.
+                        </p>
+                        <a href="#contacto" class="text-primary fw-bold text-decoration-none">
+                            Agendar sesión <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="premium-card text-center">
+                        <i class="fas fa-microchip"></i>
+                        <h4 class="fw-bold">Modulos a medida</h4>
+                        <p class="text-muted">
+                            ¿Tenés una cadena de locales? Podemos implementar soluciones personalizadas para tu necesidad específica.
+                        </p>
+                        <a href="#contacto" class="text-primary fw-bold text-decoration-none">
+                            Conocer más <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="premium-card text-center">
+                        <i class="fas fa-headset"></i>
+                        <h4 class="fw-bold">Soporte</h4>
+                        <p class="text-muted">
+                            Equipo técnico listo para resolver cualquier duda. Porque cuando tu sistema funciona, tu negocio solo factura.
+                        </p>
+                        <a href="#contacto" class="text-primary fw-bold text-decoration-none">
+                            Hablar con soporte <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <div class="glass-form p-5" data-aos="fade-up">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="badge-pill">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Contacto
+                        </span>
+                        <h2 class="display-5 fw-800 my-4 tracking-tight">
+                            ¿Listo para dejar de <br>
+                            <span class="text-primary">perder TIEMPO?</span>
+                        </h2>
+                        <p class="text-muted fs-5 mb-5">
+                            Completá el formulario y en menos de 24 horas te mostramos cómo Labur.ar puede aumentar tu rentabilidad desde el primer día.
+                        </p>
+                        
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon bg-primary-subtle" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                    <i class="fas fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="small text-muted">Email</div>
+                                    <div class="fw-bold">admin@labur.com.ar</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon bg-success-subtle" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                    <i class="fas fa-phone text-success"></i>
+                                </div>
+                                <div>
+                                    <div class="small text-muted">WhatsApp</div>
+                                    <div class="fw-bold">+54 11 6598-3887</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon bg-warning-subtle" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                    <i class="fas fa-clock text-warning"></i>
+                                </div>
+                                <div>
+                                    <div class="small text-muted">Horario de atención</div>
+                                    <div class="fw-bold">Lunes a Viernes 9-18hs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <form id="contactForm" class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-600 small">Nombre *</label>
+                                <input type="text" name="user_name" class="form-control" placeholder="Juan Pérez" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-600 small">Email *</label>
+                                <input type="email" name="user_email" class="form-control" placeholder="juan@email.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-600 small">Teléfono / WhatsApp</label>
+                                <input type="tel" name="user_phone" class="form-control" placeholder="+54 11 1234-5678">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-600 small">Contanos sobre tu negocio *</label>
+                                <textarea name="message" class="form-control" rows="5" 
+                                    placeholder="¿Qué tipo de comercio tenés? ¿Cuántos productos vendés por mes? ¿Qué te gustaría mejorar?" 
+                                    required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-magiq w-100 py-3">
+                                    <i class="fas fa-rocket me-2"></i>
+                                    Quiero mi demo gratuita
+                                </button>
+                                <p class="text-muted small text-center mt-3 mb-0">
+                                    <i class="fas fa-lock me-2"></i>
+                                    Tus datos están 100% seguros. Nunca compartimos información. Servidor montado en Firebase by Google (todos los derechos reservados).
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary p-2 rounded-3 me-2" style="box-shadow: 0 4px 12px rgba(0,97,255,0.3);">
+                            <i class="fas fa-bolt text-white"></i>
+                        </div>
+                        <span class="fw-800 fs-4 tracking-tighter">labur<span class="text-primary">.ar</span></span>
+                    </div>
+                    <p class="text-muted">
+                        La app que transforma tu almacén: gestiona stock, hacé pedidos, analizá proveedores y optimizá tus costos en minutos.
+                    </p>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Producto</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#demo" class="text-muted text-decoration-none">Demo</a></li>
+                        <li class="mb-2"><a href="#servicios" class="text-muted text-decoration-none">Servicios</a></li>
+                        <li class="mb-2"><a href="https://labur.ar/terminos-y-condiciones" class="text-muted text-decoration-none">Terminos y condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Empresa</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none">Nosotros</a></li>
+                        <li class="mb-2"><a href="#contacto" class="text-muted text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Seguinos</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 40px; height: 40px;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 40px; height: 40px;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 40px; height: 40px;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/+5491165983887" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 40px; height: 40px;">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    © 2026 Labur.ar - Hecho con <i class="fas fa-heart text-danger"></i> para Argentina. 
+                    Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({ 
+            duration: 1000, 
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out'
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Inicializar EmailJS
+        (function(){
+            emailjs.init("mhn_4VIcE51aJiAlC"); // ← REEMPLAZAR
+        })();
+
+        // Form Submission con EmailJS
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            const form = this;
+            
+            const formData = {
+                user_name: form.querySelector('input[name="user_name"]').value,
+                user_email: form.querySelector('input[name="user_email"]').value,
+                user_phone: form.querySelector('input[name="user_phone"]').value,
+                message: form.querySelector('textarea[name="message"]').value,
+                current_date: new Date().toLocaleString('es-AR', { 
+                    timeZone: 'America/Argentina/Buenos_Aires',
+                    year: 'numeric', month: 'long', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                })
+            };
+            
+            console.log('📧 Enviando:', formData);
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Enviando...';
+
+            emailjs.send('service_9xg0hvd', 'template_64asisn', formData)
+                .then(function(response) {
+                    console.log('✅ OK', response);
+                    btn.innerHTML = '<i class="fas fa-check-circle me-2"></i>¡Mensaje enviado!';
+                    btn.classList.remove('btn-magiq');
+                    btn.classList.add('btn-success');
+                    setTimeout(() => {
+                        form.reset();
+                        btn.disabled = false;
+                        btn.innerHTML = originalHTML;
+                        btn.classList.add('btn-magiq');
+                        btn.classList.remove('btn-success');
+                    }, 3000);
+                }, function(error) {
+                    console.error('❌ Error:', error);
+                    btn.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Error';
+                    btn.classList.remove('btn-magiq');
+                    btn.classList.add('btn-danger');
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = originalHTML;
+                        btn.classList.add('btn-magiq');
+                        btn.classList.remove('btn-danger');
+                    }, 3000);
+                });
+        });
+
+        // Dynamic Particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = (Math.random() * 4 + 2) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+             document.querySelector('.particles').appendChild(particle);
+        }
+
+        // Crear partículas adicionales
+        for (let i = 0; i < 5; i++) {
+            createParticle();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionalidades | Labur.ar</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --p-blue: #0061ff;
+            --p-cyan: #60efff;
+            --dark: #020617;
+            --accent: #ff3e8d;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: var(--dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* === ANIMACIONES AMBIENTALES === */
+        .blob-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,97,255,0.12) 0%, rgba(96,239,255,0.04) 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--p-blue);
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.15; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* === NAVBAR PREMIUM === */
+        .navbar {
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255, 255, 255, 0.75);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 24px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .navbar.scrolled { 
+            padding: 12px 0; 
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+            transition: transform 0.3s;
+        }
+
+        .navbar-brand:hover { transform: scale(1.02); }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark) !important;
+            padding: 8px 16px !important;
+            border-radius: 12px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--p-blue);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after { width: 40%; }
+        .nav-link:hover { background: rgba(0,97,255,0.05); }
+
+        /* === HERO SECTION === */
+        .hero-section {
+            padding: 180px 0 100px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(0,97,255,0.02) 0%, rgba(255,255,255,1) 100%);
+            text-align: center;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--p-blue) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            font-weight: 400;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .badge-pill {
+            background: linear-gradient(135deg, rgba(0,97,255,0.1), rgba(96,239,255,0.1));
+            color: var(--p-blue);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0,97,255,0.2);
+            display: inline-block;
+            margin-bottom: 24px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* === CARDS PREMIUM === */
+        .premium-card {
+            background: white;
+            border-radius: 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 40px 32px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--p-blue), var(--p-cyan));
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .premium-card:hover::before { transform: scaleX(1); }
+
+        .premium-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 32px 64px rgba(0,97,255,0.12);
+            border-color: rgba(0,97,255,0.3);
+        }
+
+        .premium-card i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--p-blue), var(--p-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .premium-card:hover i {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .premium-card h4 {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .premium-card p {
+            line-height: 1.6;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* === BOTONES MAGNÉTICOS === */
+        .btn-magiq {
+            background: linear-gradient(135deg, var(--p-blue) 0%, #0052d6 100%);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 8px 24px rgba(0,97,255,0.25);
+        }
+
+        .btn-magiq::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-magiq:hover::before { left: 100%; }
+        
+        .btn-magiq:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(0,97,255,0.35);
+            color: white;
+        }
+
+        /* === SECTIONS === */
+        .feature-section {
+            padding: 80px 0;
+        }
+        
+        .bg-light-alt {
+            background-color: #f8fafc;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero-section { padding: 140px 0 60px; }
+            .display-4 { font-size: 2.2rem; }
+        }
+
+        .tracking-tight { letter-spacing: -0.02em; }
+        .tracking-tighter { letter-spacing: -0.04em; }
+        .text-balance { text-wrap: balance; }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar">
+
+    <div class="blob-bg" style="top: -10%; left: -10%;"></div>
+    <div class="blob-bg" style="top: 40%; right: -20%; background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 100%); animation-delay: -5s;"></div>
+    <div class="blob-bg" style="bottom: -10%; left: 20%; background: radial-gradient(circle, rgba(255,62,141,0.05) 0%, transparent 100%); animation-delay: -10s;"></div>
+    
+    <div class="particles" id="particles-container"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="bg-primary p-2 rounded-3 me-2" style="box-shadow: 0 4px 12px rgba(0,97,255,0.3);">
+                    <i class="fas fa-bolt text-white"></i>
+                </div>
+                <span class="tracking-tighter">labur<span class="text-primary">.ar</span></span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-2 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#administracion">Administración</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#stock">Control de Stock</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facturacion">Facturación</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="index.html" class="btn btn-magiq btn-sm px-4 py-2">
+                            <i class="fas fa-arrow-left me-2"></i> Volver al Inicio
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container" data-aos="fade-up">
+            <div class="badge-pill">
+                <i class="fas fa-layer-group me-2"></i>
+                Características del Sistema
+            </div>
+            <h1 class="display-4 fw-800 mb-4 tracking-tight text-balance">
+                Todo lo que necesitás para <br>
+                <span class="gradient-text">gestionar tu negocio</span>
+            </h1>
+            <p class="hero-subtitle mb-0 text-balance">
+                Llevá un control estricto de tus productos, ventas y facturación desde un solo lugar. Descubrí el detalle de todas nuestras funcionalidades.
+            </p>
+        </div>
+    </section>
+
+    <section id="administracion" class="feature-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-800 tracking-tight text-primary">Administración Centralizada</h2>
+                <p class="text-muted fs-5 mt-3">Armonía total las 24hs. Gestión y administración como nunca antes lo hiciste.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-cash-register"></i>
+                        <h4>Informes de Cajas</h4>
+                        <p>Recibí el informe de cierre de cajas (grande/chica) instantáneamente en tu correo. No pierdas el control y conocé en detalle los movimientos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-users-cog"></i>
+                        <h4>Vendedores con Usuarios</h4>
+                        <p>Creá usuarios individuales para cada vendedor. Observá sus movimientos, ventas y analizá el desempeño de tu equipo fácilmente.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="premium-card">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h4>Contadores y Auditorías</h4>
+                        <p>Tus contadores amarán Labur.ar. Realizá informes contables con un par de clics. Controlá facturas, pagos, deudas y proveedores.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-undo-alt"></i>
+                        <h4>Notas de Crédito y Devoluciones</h4>
+                        <p>Gestione e imprima de manera organizada sus notas de crédito (A, B o C) y devoluciones. Que no se le pierda ningún dato.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-store-alt"></i>
+                        <h4>Informes de Sucursales</h4>
+                        <p>Visualice ingresos y egresos de cada sucursal. Vea información de facturación y devoluciones de todos sus locales en un mismo lugar.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="premium-card">
+                        <i class="fas fa-address-book"></i>
+                        <h4>Cuentas de Clientes</h4>
+                        <p>Maneje el historial completo de sus clientes. Vea sus cuentas corrientes, límites y deudas para tomar mejores decisiones comerciales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stock" class="feature-section bg-light-alt">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-800 tracking-tight" style="color: var(--success);">Control de Stock</h2>
+                <p class="text-muted fs-5 mt-3">Evitá robos, faltantes y mantené el inventario siempre al día con pocos clics.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-bolt" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Sencillo y Rápido</h4>
+                        <p>Controle el Stock en pocos segundos. Monitoree todos los movimientos y no pierda más productos manteniendo su local bien organizado.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-file-upload" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Carga Masiva</h4>
+                        <p>El programa permite realizar cargas masivas de todos sus productos de manera simple a través de planillas, sin perder tiempo manual.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="premium-card">
+                        <i class="fas fa-exclamation-triangle" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Alerta de Stock Crítico</h4>
+                        <p>El sistema avisa cuando algún producto se está quedando sin stock para que lo repongas a tiempo, asegurando que nunca pierdas ventas.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-exchange-alt" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Últimos Movimientos y Transferencias</h4>
+                        <p>Observe entradas y salidas. Controlar la transferencia de mercadería entre sus puntos de venta o sucursales nunca fue tan sencillo.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-truck-loading" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Gestión de Proveedores</h4>
+                        <p>Interfaz super sencilla para administrar docenas de proveedores. Cargue fácilmente el stock y optimice la reposición desde un solo lugar.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="premium-card">
+                        <i class="fas fa-tags" style="background: linear-gradient(135deg, var(--success), #34d399); -webkit-background-clip: text;"></i>
+                        <h4>Múltiples Atributos</h4>
+                        <p>Administre productos por <strong>Talle y Color</strong> (ropa), por <strong>Peso</strong> (carnicerías/dietéticas), <strong>Tamaño</strong>, <strong>Volumen</strong> o por su <strong>Ubicación</strong> exacta en el local.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facturacion" class="feature-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-800 tracking-tight text-primary">Facturación Ágil</h2>
+                <p class="text-muted fs-5 mt-3">Procesos de venta dinámicos para que no pierdas ni un segundo.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-receipt"></i>
+                        <h4>Facturación A, B y C</h4>
+                        <p>Facturá de manera Online u Offline. Totalmente compatible con impresoras fiscales y comprobantes electrónicos de manera rápida y sencilla.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-barcode"></i>
+                        <h4>Lector de Código de Barras</h4>
+                        <p>No pierdas un minuto tecleando. Pasá el lector, facturá y actualizá tu stock simultáneamente, agilizando todo el proceso de venta.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-left" data-aos-delay="300">
+                    <div class="premium-card">
+                        <i class="fab fa-whatsapp" style="background: linear-gradient(135deg, #25D366, #128C7E); -webkit-background-clip: text;"></i>
+                        <h4>Envío por WhatsApp</h4>
+                        <p>Envíale a cada cliente su factura rápidamente por WhatsApp. Ahorrá papel, modernizá tu servicio y evitá demoras molestas en la caja.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="premium-card">
+                        <i class="fas fa-list-ol"></i>
+                        <h4>Listas de Precios</h4>
+                        <p>Creación de diferentes listas de precio según el tipo de cliente. Podés aplicar descuentos sobre el precio final o modificar el margen de ganancia de forma masiva.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="premium-card">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h4>Gestión de Señas</h4>
+                        <p>Cree señas teniendo en cuenta tipo de pago, duración, validez y producto. Visualice señas generadas, búsquelas por cliente/fecha y conviértalas a factura al instante.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light-alt border-top">
+        <div class="container text-center" data-aos="zoom-in">
+            <h3 class="fw-800 mb-4 tracking-tight">¿Listo para transformar la gestión de tu comercio?</h3>
+            <a href="index.html#contacto" class="btn btn-magiq btn-lg px-5">
+                <i class="fas fa-paper-plane me-2"></i> Quiero mi demo gratuita
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-5 bg-white border-top">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary p-2 rounded-3 me-2" style="box-shadow: 0 4px 12px rgba(0,97,255,0.3);">
+                            <i class="fas fa-bolt text-white"></i>
+                        </div>
+                        <span class="fw-800 fs-4 tracking-tighter">labur<span class="text-primary">.ar</span></span>
+                    </div>
+                    <p class="text-muted">
+                        La app que transforma tu comercio: gestiona stock, hacé facturas, analizá proveedores y optimizá tus costos en minutos.
+                    </p>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Producto</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#demo" class="text-muted text-decoration-none">Demo</a></li>
+                        <li class="mb-2"><a href="index.html#servicios" class="text-muted text-decoration-none">Servicios</a></li>
+                        <li class="mb-2"><a href="https://labur.ar/terminos-y-condiciones" class="text-muted text-decoration-none">Terminos y condiciones</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-3">Empresa</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#" class="text-muted text-decoration-none">Nosotros</a></li>
+                        <li class="mb-2"><a href="index.html#contacto" class="text-muted text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Seguinos</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/+5491165983887" class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="text-muted small mb-0">
+                    © 2026 Labur.ar - Hecho con <i class="fas fa-heart text-danger"></i> para Argentina. 
+                    Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Inicializar AOS (Animaciones)
+        AOS.init({ 
+            duration: 800, 
+            once: true,
+            offset: 50,
+            easing: 'ease-in-out'
+        });
+
+        // Efecto visual en la barra de navegación al hacer scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Generar partículas de fondo
+        function createParticle() {
+            const container = document.getElementById('particles-container');
+            if (!container) return;
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = (Math.random() * 4 + 2) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            container.appendChild(particle);
+        }
+        for (let i = 0; i < 6; i++) { createParticle(); }
+    </script>
+</body>
+</html>
