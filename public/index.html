@@ -10,11 +10,13 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- AOS (Animate on Scroll) -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <style>
         :root {
@@ -520,7 +522,7 @@
                     </div>
                 </div>
                 <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&q=80&w=800" 
+                    <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&q=80&w=800" fetchpriority="high" decoding="async"
                          class="img-fluid rounded-ultra" alt="Dashboard Labur.ar">
                 </div>
             </div>
@@ -616,7 +618,7 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 order-2 order-lg-1" data-aos="fade-right">
-                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&q=80&w=800" 
+                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&q=80&w=800" loading="lazy" decoding="async"
                          class="img-fluid rounded-ultra" alt="Comercio moderno">
                 </div>
                 <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-left">
@@ -907,9 +909,9 @@
         });
 
         // Inicializar EmailJS
-        (function(){
+        document.addEventListener('DOMContentLoaded', function(){
             emailjs.init("mhn_4VIcE51aJiAlC"); // ← REEMPLAZAR
-        })();
+        });
 
         // Form Submission con EmailJS
         document.getElementById('contactForm').addEventListener('submit', function(e) {
